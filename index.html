@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#a8c4cf">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Чистый ковёр</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- Заставка, пока грузится игра: продолжает заставку Android (цвет splash_bg). Убирает src/main.ts. -->
+  <style>#boot{z-index:200;background:#f5c872;place-items:center;transition:opacity .25s;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}#boot img{border-radius:24%;width:min(38vw,170px)}#boot.gone{opacity:0;pointer-events:none}</style>
+  <script type="module" crossorigin src="./assets/index-85i4fxQU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B76_MDsu.css">
+</head>
+<body data-screen="home">
+  <div id="boot" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div>
+  <canvas id="game"></canvas>
+  <div id="finds"></div>
+  <div id="props"></div>
+  <div id="tools"></div>
+  <div id="peek" aria-hidden="true"><div class="who"></div><p class="bubble"></p></div>
+
+  <header id="top">
+    <ol id="steps"></ol>
+    <button class="round" type="button" data-do="leave" data-tr-label="leave"></button>
+    <div class="bar" data-tr-label="clean.bar"><i id="fill"></i><span id="percent">0%</span></div>
+    <button class="round mute" type="button"></button>
+  </header>
+  <footer id="bottom">
+    <p id="hint" class="off"></p>
+    <div id="bottles" hidden></div>
+    <button id="next" class="big" type="button" hidden></button>
+  </footer>
+
+  <span id="tips" hidden data-tr-label="tips"></span>
+
+  <main id="home" class="screen"></main>
+  <main id="shop" class="screen"></main>
+  <main id="album" class="screen"></main>
+  <main id="tasks" class="screen"></main>
+  <main id="result" class="screen"></main>
+  <main id="pet" class="screen"></main>
+  <main id="studio" class="screen"></main>
+  <main id="prologue" class="screen"></main>
+  <main id="intro" class="screen"></main>
+  <dialog id="share"></dialog>
+  <dialog id="zen"></dialog>
+  <dialog id="mixer" data-tr-label="mix.title"></dialog>
+  <dialog id="who" data-tr-label="who.title"></dialog>
+  <div id="stageup" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="offer"></dialog>
+  <dialog id="ask">
+    <p data-tr-html="leave.ask">Вернуться в мойку?<br><small>Этот ковёр придётся начать заново.</small></p>
+    <div class="pair">
+      <button class="small" type="button" data-do="stay" data-tr="leave.stay">Чистить дальше</button>
+      <button class="small" type="button" data-do="home" data-tr="leave.go">Вернуться</button>
+    </div>
+  </dialog>
+</body>
+</html>
